@@ -1,0 +1,48 @@
+version: 1
+object: contact
+
+# Who may do what. pytest generates one case per (permission, role) pair below.
+permissions:
+  crm.contact.read: [org_admin, ops_manager, account_manager, sales, finance, viewer, service]
+  crm.contact.write: [org_admin, ops_manager, account_manager]
+  crm.contact.delete: [org_admin, ops_manager]
+  crm.contact.merge: [org_admin, ops_manager]
+  crm.contact.pii: [org_admin, ops_manager, account_manager, service]
+  crm.contact.wechat_bind: [service]
+
+# Privacy fields. `list_always_masked` means no list-shaped response (list, duplicates,
+# history, masked) may ever carry the plaintext value, whatever the caller's roles are.
+field_rules:
+  mobile:
+    plaintext_permission: crm.contact.pii
+    plaintext_field: mobile
+    masked_field: mobile_masked
+    list_always_masked: true
+  email:
+    plaintext_permission: crm.contact.pii
+    plaintext_field: email
+    masked_field: email_masked
+    list_always_masked: true
+
+# Even a holder of crm.contact.pii only sees plaintext inside this boundary.
+pii_scope:
+  full_roles: [org_admin, ops_manager, service]
+  account_manager_scope: own_company      # own_company | all
+  own_company_field: owner_user_id
+
+# Write rules. `owner_bound_roles` may write only contacts of companies they own;
+# contacts without a company are then out of reach.
+write_scope:
+  all_roles: [org_admin, ops_manager]
+  owner_bound_roles: [account_manager]
+
+wechat:
+  binding_callers: [service]
+  user_token_status: 403
+  user_token_error: service_caller_only
+
+scope:
+  bypass_roles: [org_admin]
+  site_column: site_id
+  unaffiliated_contacts_follow_site: true
+  out_of_scope_status: 404

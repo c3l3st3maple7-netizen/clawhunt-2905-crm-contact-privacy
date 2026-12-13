@@ -1,0 +1,21 @@
+$ DATABASE_URL=... python3 -m pytest -q --cov=crm --cov-report=term-missing
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+crm/__init__.py                   2      0   100%
+crm/api/__init__.py               1      0   100%
+crm/api/contacts.py             196      2    99%   384, 416
+crm/api/deps.py                  20      0   100%
+crm/config.py                    10      0   100%
+crm/db.py                        21      0   100%
+crm/errors.py                    19      0   100%
+crm/iam.py                       37      1    97%   53
+crm/main.py                      16      0   100%
+crm/models.py                    35      0   100%
+crm/permissions/__init__.py      76      2    97%   103, 113
+crm/permissions/loader.py       105      4    96%   123, 129, 131, 134
+-----------------------------------------------------------
+TOTAL                           538      9    98%
